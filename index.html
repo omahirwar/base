@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f8ff" />
+    <meta
+      name="description"
+      content="An unofficial Base activity checker and hypothetical allocation estimator using public onchain data."
+    />
+    <title>Base Allocation Checker | Unofficial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=5" />
+  </head>
+  <body>
+    <div class="background-mark" aria-hidden="true"><span>_</span></div>
+
+    <header class="site-header">
+      <a class="brand" href="#checker" aria-label="Base allocation checker home">
+        <span class="brand-mark">_</span>
+        <span>Base Checker</span>
+      </a>
+      <nav aria-label="Utility navigation">
+        <a class="developer-link" href="https://x.com/hi_vecna" target="_blank" rel="noopener noreferrer">
+          <span>Developer</span>
+          <strong>@hi_vecna</strong>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="header-button" href="https://base.blockscout.com/" target="_blank" rel="noopener noreferrer">
+          Explorer <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="checker">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">UNOFFICIAL · PUBLIC DATA ONLY</span>
+          <h1>Check your Base activity</h1>
+          <p>See an independent, scenario-based allocation estimate built from public Base activity.</p>
+        </div>
+
+        <form id="wallet-form" class="checker-form">
+          <label for="wallet-address">Base wallet address</label>
+          <div class="address-row">
+            <input
+              id="wallet-address"
+              name="wallet"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="0x..."
+              required
+            />
+            <button id="check-button" type="submit">Check address</button>
+          </div>
+          <p>Read-only. No wallet connection, signature, or approval required.</p>
+        </form>
+
+        <div class="allocation-card" aria-live="polite">
+          <section class="allocation-primary">
+            <span class="card-label">HYPOTHETICAL ALLOCATION SCENARIO</span>
+            <div class="token-mark">_</div>
+            <strong id="token-output">--</strong>
+            <span class="token-symbol">BASE</span>
+            <p id="range-output">Enter an address to calculate a range</p>
+          </section>
+
+          <section class="allocation-details">
+            <div class="detail-row">
+              <span class="detail-icon" aria-hidden="true">◎</span>
+              <span>Account type</span>
+              <strong id="tier-output" class="status-pill neutral">Waiting</strong>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon" aria-hidden="true">◇</span>
+              <span>Transactions</span>
+              <strong id="score-output">--</strong>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon" aria-hidden="true">$</span>
+              <span>Scenario value</span>
+              <strong id="usd-output">--</strong>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon" aria-hidden="true">≋</span>
+              <span>History coverage</span>
+              <strong id="confidence-output">--</strong>
+            </div>
+          </section>
+        </div>
+
+        <button id="primary-check-button" class="primary-action" type="button">Check allocation</button>
+        <div id="status-card" class="status-line" role="status">
+          <span class="lock-icon" aria-hidden="true">i</span>
+          <p id="status-text">This tool estimates scenarios. Base has not announced an official token allocation.</p>
+        </div>
+      </section>
+
+      <section class="insights">
+        <div class="section-intro">
+          <span class="eyebrow">HOW THE ESTIMATE WAS BUILT</span>
+          <h2>Activity, not wallet balance</h2>
+          <p>
+            The model rewards consistent usage and contract diversity. Holding more ETH has only a tiny influence on
+            the score.
+          </p>
+        </div>
+
+        <div class="insight-grid">
+          <section class="panel activity-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">ONCHAIN PROFILE</span>
+                <h3>Observed activity</h3>
+              </div>
+              <div id="outbound-links" class="outbound-links"></div>
+            </div>
+
+            <div class="metric-grid">
+              <article><span>Total transactions</span><strong id="tx-count">--</strong></article>
+              <article><span>Active days</span><strong id="active-days">--</strong></article>
+              <article><span>Interacted addresses</span><strong id="contracts-count">--</strong></article>
+              <article><span>Token transfers</span><strong id="token-transfers">--</strong></article>
+              <article><span>Wallet history</span><strong id="wallet-age">--</strong></article>
+              <article><span>ETH balance</span><strong id="balance">--</strong></article>
+            </div>
+
+            <p id="coverage-note" class="verification-note">
+              Exact activity metrics appear only when the complete transaction history can be verified.
+            </p>
+          </section>
+
+          <aside class="panel sources-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">MULTI-SOURCE CHECK</span>
+                <h3>Data sources</h3>
+              </div>
+            </div>
+            <div id="source-list" class="source-list">
+              <div class="source-row">
+                <span class="source-dot waiting"></span>
+                <div><strong>Base Blockscout</strong><small>Transactions and contracts</small></div>
+                <span>Waiting</span>
+              </div>
+              <div class="source-row">
+                <span class="source-dot waiting"></span>
+                <div><strong>Base RPC</strong><small>Nonce and ETH balance</small></div>
+                <span>Waiting</span>
+              </div>
+              <div class="source-row">
+                <span class="source-dot waiting"></span>
+                <div><strong>Token activity</strong><small>Transfer diversity signals</small></div>
+                <span>Waiting</span>
+              </div>
+            </div>
+            <p class="source-note">
+              Available sources are merged, not double-counted. The confidence label shows how much data was returned.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="model-section">
+        <div class="section-intro compact">
+          <span class="eyebrow">SCENARIO CONTROLS</span>
+          <h2>Adjust the assumptions</h2>
+          <p>These settings are hypothetical and never presented as official Base tokenomics.</p>
+        </div>
+
+        <div class="model-controls">
+          <label>
+            FDV scenario
+            <select id="fdv">
+              <option value="2000000000">$2B</option>
+              <option value="4000000000" selected>$4B</option>
+              <option value="6000000000">$6B</option>
+              <option value="8000000000">$8B</option>
+              <option value="10000000000">$10B</option>
+              <option value="12000000000">$12B</option>
+            </select>
+          </label>
+          <label>
+            Assumed supply
+            <select id="supply">
+              <option value="1000000000">1B tokens</option>
+              <option value="5000000000">5B tokens</option>
+              <option value="10000000000" selected>10B tokens</option>
+            </select>
+          </label>
+          <label>
+            Community pool
+            <select id="pool">
+              <option value="0.025">2.5% of supply</option>
+              <option value="0.05" selected>5% of supply</option>
+              <option value="0.1">10% of supply</option>
+              <option value="0.15">15% of supply</option>
+              <option value="0.2">20% of supply</option>
+            </select>
+          </label>
+          <label>
+            Estimated recipients
+            <select id="recipients">
+              <option value="50000">50K wallets</option>
+              <option value="100000">100K wallets</option>
+              <option value="200000">200K wallets</option>
+              <option value="500000" selected>500K wallets</option>
+              <option value="1000000">1M wallets</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Unofficial estimator. Not affiliated with Base or Coinbase. No official Base token or airdrop is confirmed.</p>
+      <a href="https://x.com/hi_vecna" target="_blank" rel="noopener noreferrer">Built by @hi_vecna ↗</a>
+    </footer>
+
+    <script src="app.js?v=5" defer></script>
+  </body>
+</html>
